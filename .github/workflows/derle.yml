@@ -18,11 +18,10 @@ jobs:
         run: |
           $ad = "Technoscope_IP_Ayarla"
           $kaynak = "IPAyarla.cs"
-          if ("${{ github.ref_type }}" -eq "tag") { $v = "${{ github.ref_name }}" } else { $v = "deneme" }
-          if ($v -ne "deneme") {
-            $no = $v.TrimStart('v')
-            if (-not (Select-String -Path $kaynak -SimpleMatch "AssemblyVersion(`"$no.")) { throw "Kaynak koddaki AssemblyVersion $no değil" }
-          }
+          # Sürüm kaynak koddaki AssemblyVersion'dan (ör. 1.19.0.0 → v1.19)
+          $m = Select-String -Path $kaynak -Pattern 'AssemblyVersion\("(\d+)\.(\d+)\.' | Select-Object -First 1
+          if (-not $m) { throw "AssemblyVersion bulunamadı" }
+          $v = "v" + $m.Matches[0].Groups[1].Value + "." + $m.Matches[0].Groups[2].Value
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
           $csc = & $vswhere -latest -products * -find "MSBuild\**\Bin\Roslyn\csc.exe" | Select-Object -First 1
           if (-not $csc) { throw "csc.exe bulunamadı" }
@@ -30,7 +29,8 @@ jobs:
           $exe = "${ad}_$v.exe"
           & $csc /nologo /target:winexe /platform:anycpu /optimize+ /langversion:7.3 /codepage:65001 `
             /lib:$fw /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll `
-            /win32icon:app.ico /resource:logo_small.png,logo.png /resource:oui.gz,oui.gz /out:$exe $kaynak
+            /win32icon:app.ico /resource:logo_small.png,logo.png /resource:oui.gz,oui.gz `
+            /resource:kilavuz\tr.md,kilavuz-tr.md /resource:kilavuz\en.md,kilavuz-en.md /resource:kilavuz\de.md,kilavuz-de.md /out:$exe $kaynak
           if ($LASTEXITCODE -ne 0) { throw "Derleme başarısız" }
           New-Item -ItemType Directory -Force cikti | Out-Null
           Copy-Item $exe cikti/
@@ -42,12 +42,13 @@ jobs:
         with:
           name: derleme
           path: "*.zip"
-      - name: Sürümü yayınla
-        if: github.ref_type == 'tag'
+      - name: Sürümü yayınla (yeni sürümse)
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh release view $env:SURUM *> $null
+          if ($LASTEXITCODE -eq 0) { "$env:SURUM zaten yayında, atlandı."; exit 0 }
           $notlar = "surum-notlari/$env:SURUM.md"
           if (-not (Test-Path $notlar)) { "Technoscope IP Ayarla $env:SURUM" | Out-File -Encoding utf8 $notlar }
-          gh release create $env:SURUM $env:ZIP --title "Technoscope IP Ayarla $($env:SURUM.TrimStart('v'))" --notes-file $notlar
+          gh release create $env:SURUM $env:ZIP --target $env:GITHUB_SHA --title "Technoscope IP Ayarla $($env:SURUM.TrimStart('v'))" --notes-file $notlar

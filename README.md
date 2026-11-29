@@ -20,6 +20,7 @@ Windows'ta ağ kartınıza tek tıkla statik IP, Dante için 169.254 adresi ya d
 - **Excel'e aktarma**: renkli ve filtreli .xlsx dosyası
 - **Ek IP**: aynı karta ikinci bir adres (örneğin Dante 169.254 + kontrol ağı)
 - **Sık kullanılanlar**: ayarları kaydeder, son 3 ayarı hatırlar
+- **Kullanım kılavuzu:** programda **?** ya da **F1** (internetsiz) · [Türkçe](kilavuz/tr.md) · [English](kilavuz/en.md) · [Deutsch](kilavuz/de.md)
 - **Türkçe, English, Deutsch** · koyu / açık tema
 
 ### İndirme ve kullanım
@@ -45,6 +46,7 @@ Give your Windows network card a static IP, a 169.254 address for Dante or autom
 - **Export to Excel**: coloured, filterable .xlsx file
 - **Extra IP**: a second address on the same card (e.g. Dante 169.254 + control network)
 - **Favourites**: saves settings and remembers the last 3
+- **User manual:** **?** or **F1** in the program (offline) · [English](kilavuz/en.md)
 - **Türkçe, English, Deutsch** · dark / light theme
 
 ### Download and use
@@ -70,6 +72,7 @@ Geben Sie Ihrer Netzwerkkarte unter Windows mit einem Klick eine statische IP, e
 - **Excel-Export**: farbige, filterbare .xlsx-Datei
 - **Zusätzliche IP**: zweite Adresse auf derselben Karte (z. B. Dante 169.254 + Steuernetz)
 - **Favoriten**: speichert Einstellungen und merkt sich die letzten 3
+- **Handbuch:** **?** oder **F1** im Programm (offline) · [Deutsch](kilavuz/de.md)
 - **Türkçe, English, Deutsch** · dunkles / helles Design
 
 ### Download und Nutzung
