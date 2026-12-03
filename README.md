@@ -1,4 +1,4 @@
-# Technoscope IP Ayarla
+# Technoscope IP Setup
 
 **Dante ve ses ağları için hızlı IP aracı** · *Quick IP tool for Dante and audio networks* · *Schnelles IP-Tool für Dante- und Audionetze*
 
@@ -24,13 +24,13 @@ Windows'ta ağ kartınıza tek tıkla statik IP, Dante için 169.254 adresi ya d
 - **Türkçe, English, Deutsch** · koyu / açık tema
 
 ### İndirme ve kullanım
-1. [**Releases**](https://github.com/Technoscope-Tv/ip-ayarla/releases/latest) sayfasından son sürümün zip dosyasını indirin.
+1. [**Releases**](https://github.com/Technoscope-Tv/ip-setup/releases/latest) sayfasından son sürümün zip dosyasını indirin.
 2. Zip'i açın, içindeki exe'ye (örneğin `Technoscope_IP_Ayarla_v1.18.exe`) çift tıklayın.
 3. Adres değiştirebilmek için yönetici izni ister; açılan pencerede **Evet**'e tıklayın.
 
 Kurulum gerekmez. Windows 10 ve 11'de ek bir şey yüklemeden çalışır (.NET Framework 4.8 Windows'ta hazır gelir).
 
-> **Not:** Program imzasız olduğu için Windows "bilinmeyen yayıncı" uyarısı verebilir. **Ek bilgi → Yine de çalıştır** ile açabilirsiniz. Kaynak kodu zip'in içinde açıktır.
+> **Not:** Program imzasız olduğu için Windows "bilinmeyen yayıncı" uyarısı verebilir. **Ek bilgi → Yine de çalıştır** ile açabilirsiniz.
 
 ---
 
@@ -50,13 +50,13 @@ Give your Windows network card a static IP, a 169.254 address for Dante or autom
 - **Türkçe, English, Deutsch** · dark / light theme
 
 ### Download and use
-1. Download the zip of the latest version from [**Releases**](https://github.com/Technoscope-Tv/ip-ayarla/releases/latest).
+1. Download the zip of the latest version from [**Releases**](https://github.com/Technoscope-Tv/ip-setup/releases/latest).
 2. Unzip it and double-click the exe inside (e.g. `Technoscope_IP_Ayarla_v1.18.exe`).
 3. It asks for administrator rights to change addresses; click **Yes**.
 
 No installation needed. Runs on Windows 10 and 11 out of the box (.NET Framework 4.8 is built in).
 
-> **Note:** The program is not code-signed, so Windows may show an "unknown publisher" warning. Click **More info → Run anyway**. The source code is included in the zip.
+> **Note:** The program is not code-signed, so Windows may show an "unknown publisher" warning. Click **More info → Run anyway**.
 
 ---
 
@@ -76,18 +76,15 @@ Geben Sie Ihrer Netzwerkkarte unter Windows mit einem Klick eine statische IP, e
 - **Türkçe, English, Deutsch** · dunkles / helles Design
 
 ### Download und Nutzung
-1. Zip der neuesten Version unter [**Releases**](https://github.com/Technoscope-Tv/ip-ayarla/releases/latest) herunterladen.
+1. Zip der neuesten Version unter [**Releases**](https://github.com/Technoscope-Tv/ip-setup/releases/latest) herunterladen.
 2. Entpacken und die exe darin doppelklicken (z. B. `Technoscope_IP_Ayarla_v1.18.exe`).
 3. Für Adressänderungen sind Administratorrechte nötig; auf **Ja** klicken.
 
 Keine Installation nötig. Läuft unter Windows 10 und 11 ohne Zusatzsoftware (.NET Framework 4.8 ist enthalten).
 
-> **Hinweis:** Das Programm ist nicht signiert, daher kann Windows „Unbekannter Herausgeber“ anzeigen. **Weitere Informationen → Trotzdem ausführen** wählen. Der Quellcode liegt im Zip.
+> **Hinweis:** Das Programm ist nicht signiert, daher kann Windows „Unbekannter Herausgeber“ anzeigen. **Weitere Informationen → Trotzdem ausführen** wählen.
 
 ---
-
-### Kaynak kodu / Source / Quellcode
-Zip içinde (`…_kaynak.cs`) — C# WinForms, .NET Framework 4.x.
 
 Üretici listesi: IEEE OUI kaydı, [Wireshark](https://www.wireshark.org/)'ın derlediği `manuf` dosyası üzerinden. · *Manufacturer list: IEEE OUI registry, via Wireshark's `manuf` file.* · *Herstellerliste: IEEE-OUI-Register, über die `manuf`-Datei von Wireshark.*
 

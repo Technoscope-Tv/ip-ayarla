@@ -1,4 +1,4 @@
-# Technoscope IP einstellen · Handbuch {#baslangic}
+# Technoscope IP Setup · Handbuch {#baslangic}
 
 Windows 10 / 11 · by Kamil Özgen · Technoscope
 
@@ -48,6 +48,17 @@ Dieselbe Karte kann eine zweite Adresse erhalten, z. B. Dante 169.254 und Steuer
 
 **★ Speichern** legt die aktuelle Einstellung unter einem Namen ab (z. B. „Studio A Dante“). Außerdem merkt sich das Programm die letzten 3 Einstellungen. Ein Eintrag aus der Liste füllt das Formular; mit **Übernehmen** wird er gesetzt. **Löschen** entfernt den gewählten Eintrag.
 
+
+## Aktualisierung {#guncelleme}
+
+Beim Start prüft das Programm einmal im Internet, ob es eine neue Version gibt. Ohne Internet wird nichts angezeigt.
+
+- Gibt es eine neue Version, erscheint im Kopfbereich statt "by Kamil Özgen · Technoscope" ein gelber Link: **Neue Version vX.Y verfügbar · Aktualisieren**.
+- Nach einem Klick fragt das Programm nach. Mit **Ja** lädt es die neue Version in denselben Ordner, startet sie und löscht die alte exe.
+- Das Programm installiert nie etwas von selbst. Ohne Klick ändert sich nichts.
+- Ihre Einstellungen bleiben erhalten.
+- Liegt das Programm in einem Ordner ohne Schreibrecht, öffnet sich die Release-Seite im Browser; dort die neue Zip-Datei laden.
+- Zeigt eine Desktop-Verknüpfung auf die alte exe, die Verknüpfung für die neue exe neu anlegen (der Dateiname enthält die Version).
 ## Fehlerbehebung {#sorunlar}
 
 **„Adresse konnte nicht gesetzt werden“**
@@ -60,7 +71,7 @@ Kabel nicht eingesteckt oder Gegenstelle aus. Für die Suche nach einer freien A
 Der gescannte Block ist voll oder die Geräte antworten nicht. Eine andere Adresse eingeben und mit **Frei?** prüfen.
 
 **Dante-Geräte sind nicht sichtbar**
-In einem Dante-Netz ohne DHCP haben die Geräte 169.254-Adressen; den Modus **Dante 169.254** nutzen. Gibt es DHCP, zurück zu **automatischer IP**. Braucht das Netz dauerhaft DHCP, hilft der [DHCP-Server](https://github.com/Technoscope-Tv/dhcp-sunucusu).
+In einem Dante-Netz ohne DHCP haben die Geräte 169.254-Adressen; den Modus **Dante 169.254** nutzen. Gibt es DHCP, zurück zu **automatischer IP**. Braucht das Netz dauerhaft DHCP, hilft der [DHCP-Server](https://github.com/Technoscope-Tv/dhcp-server).
 
 ## Einstellungen {#ayarlar}
 
@@ -68,4 +79,4 @@ Sprache, Design, Favoriten und letzte Einstellungen werden in `%AppData%\Technos
 
 ## Kontakt {#iletisim}
 
-Fragen und Vorschläge: der Link **Kontakt** im Programm oder info@technoscopetv.com. Neue Versionen und Quellcode: [github.com/Technoscope-Tv/ip-ayarla](https://github.com/Technoscope-Tv/ip-ayarla). Videos: [YouTube @Technoscope_Tv](https://www.youtube.com/@Technoscope_Tv).
+Fragen und Vorschläge: der Link **Kontakt** im Programm oder info@technoscopetv.com. Neue Versionen: [github.com/Technoscope-Tv/ip-setup](https://github.com/Technoscope-Tv/ip-setup). Videos: [YouTube @Technoscope_Tv](https://www.youtube.com/@Technoscope_Tv).

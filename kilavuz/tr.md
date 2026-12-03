@@ -1,4 +1,4 @@
-# Technoscope IP Ayarla · Kullanım kılavuzu {#baslangic}
+# Technoscope IP Setup · Kullanım kılavuzu {#baslangic}
 
 Windows 10 / 11 · by Kamil Özgen · Technoscope
 
@@ -48,6 +48,17 @@ Aynı karta ikinci bir adres verebilirsiniz; ör. Dante 169.254 ile kontrol ağ�
 
 **★ Kaydet** o anki ayara bir isim vererek saklar (ör. "Stüdyo A Dante"). Program ayrıca son 3 ayarı hatırlar. Listeden seçince ayar forma gelir; **Uygula** ile verirsiniz. **Sil** seçili kaydı siler.
 
+
+## Güncelleme {#guncelleme}
+
+Program açılışta internetten yeni sürüm olup olmadığına bir kez bakar. İnternet yoksa hiçbir şey göstermez.
+
+- Yeni sürüm varsa başlıkta "by Kamil Özgen · Technoscope" yazısının yerinde sarı bir bağlantı çıkar: **Yeni sürüm vX.Y hazır · Güncelle**.
+- Bağlantıya basınca program onay ister. **Evet** derseniz yeni sürümü indirir, aynı klasöre koyar, yeni sürümü açar ve eski exe'yi siler.
+- Program kendiliğinden hiçbir şey kurmaz. Siz basmadıkça bir şey değişmez.
+- Ayarlarınız korunur.
+- Program yazılamayan bir klasördeyse sürüm sayfası tarayıcıda açılır; yeni zip'i oradan indirin.
+- Masaüstü kısayolu eski exe'yi gösteriyorsa yeni exe için kısayolu yeniden oluşturun (dosya adında sürüm numarası var).
 ## Sorun giderme {#sorunlar}
 
 **"Adres verilemedi"**
@@ -60,7 +71,7 @@ Kablo takılı değil ya da karşı taraf kapalı. Boş adres bulmak için kart�
 Taranan bloğun tamamı dolu ya da cihazlar cevap vermiyor. Başka bir adres yazıp **Müsait mi?** ile kontrol edin.
 
 **Dante cihazlarını göremiyorum**
-Dante ağında DHCP yoksa cihazlar 169.254 adresindedir; **Dante için 169.254** modunu kullanın. DHCP varsa **Otomatik IP**'ye dönün. Ağda sürekli DHCP lazımsa [DHCP Sunucusu](https://github.com/Technoscope-Tv/dhcp-sunucusu) kullanılabilir.
+Dante ağında DHCP yoksa cihazlar 169.254 adresindedir; **Dante için 169.254** modunu kullanın. DHCP varsa **Otomatik IP**'ye dönün. Ağda sürekli DHCP lazımsa [DHCP Server](https://github.com/Technoscope-Tv/dhcp-server) kullanılabilir.
 
 ## Ayarlar {#ayarlar}
 
@@ -68,4 +79,4 @@ Dil, tema, sık kullanılanlar ve son ayarlar `%AppData%\Technoscope\IPAyarla.tx
 
 ## İletişim {#iletisim}
 
-Soru ve öneriler için programdaki **İletişim** bağlantısı ya da info@technoscopetv.com. Yeni sürümler ve kaynak kodu: [github.com/Technoscope-Tv/ip-ayarla](https://github.com/Technoscope-Tv/ip-ayarla). Videolar: [YouTube @Technoscope_Tv](https://www.youtube.com/@Technoscope_Tv).
+Soru ve öneriler için programdaki **İletişim** bağlantısı ya da info@technoscopetv.com. Yeni sürümler: [github.com/Technoscope-Tv/ip-setup](https://github.com/Technoscope-Tv/ip-setup). Videolar: [YouTube @Technoscope_Tv](https://www.youtube.com/@Technoscope_Tv).

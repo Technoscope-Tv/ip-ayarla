@@ -48,6 +48,17 @@ You can give the same card a second address, e.g. Dante 169.254 and the control 
 
 **★ Save** stores the current setting under a name (e.g. "Studio A Dante"). The program also remembers the last 3 settings. Choosing one from the list fills in the form; click **Apply** to set it. **Delete** removes the selected entry.
 
+
+## Updates {#guncelleme}
+
+When it starts, the program checks once on the internet whether a new version exists. Without internet it shows nothing.
+
+- If there is a new version, a yellow link replaces "by Kamil Özgen · Technoscope" in the header: **New version vX.Y available · Update**.
+- Click it and the program asks first. If you click **Yes**, it downloads the new version into the same folder, starts it and deletes the old exe.
+- The program never installs anything by itself. Nothing changes until you click.
+- Your settings are kept.
+- If the program is in a folder it cannot write to, the release page opens in your browser; download the new zip there.
+- If a desktop shortcut points to the old exe, create it again for the new exe (the file name contains the version).
 ## Troubleshooting {#sorunlar}
 
 **"Could not set the address"**
@@ -60,7 +71,7 @@ The cable is not plugged in or the other side is off. The card must be connected
 The scanned block is full or the devices don't answer. Type another address and check it with **Free?**.
 
 **I can't see the Dante devices**
-On a Dante network without DHCP the devices are on 169.254; use the **Dante 169.254** mode. If there is DHCP, go back to **automatic IP**. If the network needs DHCP all the time, use [DHCP Server](https://github.com/Technoscope-Tv/dhcp-sunucusu).
+On a Dante network without DHCP the devices are on 169.254; use the **Dante 169.254** mode. If there is DHCP, go back to **automatic IP**. If the network needs DHCP all the time, use [DHCP Server](https://github.com/Technoscope-Tv/dhcp-server).
 
 ## Settings {#ayarlar}
 
@@ -68,4 +79,4 @@ Language, theme, favourites and recent settings are stored in `%AppData%\Technos
 
 ## Contact {#iletisim}
 
-Questions and ideas: the **Contact** link in the program or info@technoscopetv.com. New versions and source code: [github.com/Technoscope-Tv/ip-ayarla](https://github.com/Technoscope-Tv/ip-ayarla). Videos: [YouTube @Technoscope_Tv](https://www.youtube.com/@Technoscope_Tv).
+Questions and ideas: the **Contact** link in the program or info@technoscopetv.com. New versions: [github.com/Technoscope-Tv/ip-setup](https://github.com/Technoscope-Tv/ip-setup). Videos: [YouTube @Technoscope_Tv](https://www.youtube.com/@Technoscope_Tv).
