@@ -541,6 +541,7 @@ namespace Technoscope
         [STAThread]
         static void Main()
         {
+            { var ar = Environment.GetCommandLineArgs(); if (ar.Length > 2 && ar[1] == "--ekran") { Environment.Exit(EkranGoruntusu(ar.Skip(1).ToArray())); return; } }
             Dil.Yukle(MainForm.AyarDosyasi);
             if (!IsAdmin())
             {
@@ -559,6 +560,37 @@ namespace Technoscope
             Tema.Yukle(MainForm.AyarDosyasi);
             Guncelleme.EskiyiSil();
             do { Yeniden = false; Application.Run(new MainForm()); } while (Yeniden);
+        }
+
+        // Web sitesi için örnek verili ekran görüntüsü:  --ekran dosya.png tr|en|de acik|koyu
+        static int EkranGoruntusu(string[] a)
+        {
+            try
+            {
+                Dil.K = Math.Max(0, Array.IndexOf(Dil.Kodlar, a.Length > 2 ? a[2] : "tr"));
+                Tema.Koyu = a.Length > 3 && a[3] == "koyu";
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+                using (var f = new MainForm { StartPosition = FormStartPosition.Manual, Location = new Point(0, 0), ShowInTaskbar = false })
+                {
+                    f.Show();
+                    for (int i = 0; i < 30; i++) { Application.DoEvents(); Thread.Sleep(20); }
+                    f.DemoGoster();
+                    for (int i = 0; i < 10; i++) { Application.DoEvents(); Thread.Sleep(20); }
+                    f.Refresh(); Application.DoEvents();
+                    using (var tum = new Bitmap(f.Width, f.Height))
+                    {
+                        f.DrawToBitmap(tum, new Rectangle(Point.Empty, f.Size));
+                        var ic = f.PointToScreen(Point.Empty);
+                        var kayma = new Point(ic.X - f.Left, ic.Y - f.Top);
+                        using (var b = tum.Clone(new Rectangle(kayma, f.ClientSize), tum.PixelFormat))
+                            b.Save(a[1], System.Drawing.Imaging.ImageFormat.Png);
+                    }
+                    f.Close();
+                }
+                return 0;
+            }
+            catch (Exception ex) { Console.WriteLine(ex); return 1; }
         }
 
         static bool IsAdmin()
@@ -1031,6 +1063,24 @@ namespace Technoscope
         bool alanlariDoldur = true;
 
         // Seçili kartın ağına göre adres alanlarını yenile, eski tarama sonucunu temizle
+        // ---- Ekran görüntüsü için örnek veri (--ekran) ----
+        public void DemoGoster()
+        {
+            doldururken = true;
+            cmbKart.Items.Clear();
+            cmbKart.Items.Add("Ethernet   (" + Dil.T("Kablolu, bağlı", "Wired, connected", "Kabel, verbunden") + ")");
+            cmbKart.SelectedIndex = 0;
+            rbStatik.Checked = true;
+            txtIp.Text = "192.168.1.50"; MaskSec("255.255.255.0"); txtGw.Text = "192.168.1.1";
+            lstEk.Items.Clear(); lstEk.Items.Add("169.254.20.50 / 255.255.0.0");
+            lblMevcut.Text = Dil.T("Şu an : ", "Now   : ", "Jetzt : ") + Dil.T("Statik", "Static", "Statisch") +
+                             "\nIP    : 192.168.1.20   Mask: 255.255.255.0\nGateway: 192.168.1.1";
+            doldururken = false;
+            Musait(Dil.T("✓ 192.168.1.50 boş.", "✓ 192.168.1.50 is free.", "✓ 192.168.1.50 ist frei."), Yesil);
+            lblDurum.Text = "";
+            ActiveControl = null;
+        }
+
         void AlanlariKarttanDoldur()
         {
             sonTaramaAdresleri = new List<IPAddress>();
